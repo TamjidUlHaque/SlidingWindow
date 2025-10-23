@@ -1,0 +1,21 @@
+/* Intuition :- Ekhane proshner moddhe bola ache je kuno ekta deshe thik koyta baje , ar oi desh er koto jon
+                ei muhurte meeting korar jonno raji ache . Amader kache 9 ghontar ghontar working hour ache .
+                Jodi 9 ghontar working hour er vitore tader time pore tobe tara meeting e join korte parbe .
+*/
+
+void giveMeMyGloryBack(){
+    int n ; cin >> n ; vll vec(24,0LL) ; 
+    for(int i = 0 ; i < n ; i++){
+        ll a , b ; cin >> a >> b ; vec[b] += a ;
+    }
+    ll employee = Boro(vec) ;
+    for(int i = 0 ; i < 24 ; i++) vec.pb(vec[i]) ;
+    for(int i = 0 ; i < len(vec) ; i++){
+        ll sum = 0LL ;
+        for(int j = i ; j < min(i+9,len(vec)) ; j++){
+            sum += vec[j] ; 
+        }
+        employee = max(employee,sum) ;
+    }
+    cout << employee << endl ;
+}
